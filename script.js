@@ -1,28 +1,37 @@
-function spocitat() {
-    // Definice ID všech vstupních polí podle zadání [cite: 6-12]
-    const ids = ['cpu', 'deska', 'ram', 'ssd', 'zdroj', 'skrin', 'gpu'];
+/**
+ * Hlavní funkce pro výpočet ceny a kontrolu rozpočtu
+ */
+function vypocitejSestavu() {
+    // 1. Definice všech ID políček pro snadný přístup 
+    const komponenty = ['cpu', 'deska', 'ram', 'ssd', 'zdroj', 'skrin', 'gpu'];
+    
     let celkovaCena = 0;
 
-    // Sečtení hodnot [cite: 13, 14]
-    ids.forEach(id => {
-        const hodnota = parseFloat(document.getElementById(id).value) || 0;
-        celkovaCena += hodnota;
+    // 2. Cyklus, který projde všechna pole a sečte jejich hodnoty
+    komponenty.forEach(id => {
+        const hodnota = parseFloat(document.getElementById(id).value);
+        // Pokud je pole prázdné nebo není číslo, přičteme 0
+        celkovaCena += isNaN(hodnota) ? 0 : hodnota;
     });
 
+    // 3. Načtení vybraného rozpočtového limitu [cite: 17-19]
     const limit = parseInt(document.getElementById('typSestavy').value);
-    const vysledekDiv = document.getElementById('vysledek');
-    const cenaText = document.getElementById('celkovaCenaText');
-    const hlaskaText = document.getElementById('hlaskaText');
+    
+    // 4. Získání prvků pro výpis výsledků
+    const boxVysledek = document.getElementById('vysledek');
+    const textCena = document.getElementById('vypisCena');
+    const textStatus = document.getElementById('vypisStatus');
 
-    vysledekDiv.style.display = 'block';
-    cenaText.innerText = `Celková cena: ${celkovaCena.toLocaleString()} Kč`; // [cite: 22]
+    // 5. Zobrazení výsledkového boxu a nastavení textu ceny [cite: 14, 22, 25]
+    boxVysledek.style.display = 'block';
+    textCena.innerHTML = `<strong>Celková cena: ${celkovaCena.toLocaleString()} Kč</strong>`;
 
-    // Kontrola rozpočtu [cite: 15, 20]
+    // 6. Kontrola, zda se cena vejde do rozpočtu [cite: 15, 23, 26]
     if (celkovaCena <= limit) {
-        vysledekDiv.className = 'result-box success';
-        hlaskaText.innerText = "Sestava se vejde do rozpočtu."; // [cite: 23]
+        boxVysledek.className = "result-display v-limitu";
+        textStatus.innerText = "Sestava se vejde do rozpočtu.";
     } else {
-        vysledekDiv.className = 'result-box error';
-        hlaskaText.innerText = "Sestava překračuje rozpočet."; // [cite: 26]
+        boxVysledek.className = "result-display pres-limit";
+        textStatus.innerText = "Sestava překračuje rozpočet.";
     }
 }
